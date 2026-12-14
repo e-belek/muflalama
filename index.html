@@ -147,14 +147,14 @@ body.lock { overflow: hidden; }
 <script>
 const $ = id => document.getElementById(id);
 const YON = [["Ön", 0, 10], ["Sağ", -90, 5], ["Sol", 90, 5], ["Arka", 180, 10], ["Oklüzal", 0, 90]];   // ad, onden donus, yukselme (derece); Sag = hastanin sagi
-// seriler: klasor (data/<ad>/), dugme adi, cene. Secim adres satirinda (?seri=); sayfa yeniden yuklenir.
+// seriler: klasor (data/<ad>/), dugme adi, cene. Secim adres satirinda (?seri=); sayfa yenilenmeden gecilir, acilan seri bellekte kalir.
 // ponytail: ucuncu alan kamera icin; muflada disler hep yukari bakar, ust protez de "alt" gibi gosterilir
 const SERILER = [["ust", "Üst total", "alt"], ["alt", "Alt total", "alt"]];
-const [SERI, SERIAD, CN] = SERILER.find(x => x[0] === new URLSearchParams(location.search).get("seri")) || SERILER[0], VERI = `data/${SERI}/`;
+let [SERI, SERIAD, CN] = SERILER.find(x => x[0] === new URLSearchParams(location.search).get("seri")) || SERILER[0];
 const canvas = $("view"), rnd = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
 // kesit: dugme acikken her parcanin kesik yarisi (asama.json "kesit", x<0, kesik yuzu kapali) gosterilir; ilk acilista indirilir
-let kesik = false, KESYUK, ekle, PARCA = [];
+let kesik = false, AKTIF;
 const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, 1, 1, 3000), isik = new THREE.DirectionalLight(0xffffff, 0.5);
 // isik kameraya bagli ve hedefi de kamerada: hangi yonden, ne kadar yakindan bakilirsa bakilsin yuzey ayni aydinlanir.
 // (Gok/yer isigi ust dislerin okluzalini karartiyordu; isik hedefi dunya merkezinde kaldigi icin yakin bakista isik yandan geliyordu.)
@@ -208,7 +208,7 @@ function acik(a) {
   if (an !== undefined && !matchMedia("(prefers-reduced-motion: reduce)").matches) { ac = { t0: performance.now(), a }; mentese(a ? 0 : Math.PI); }
 }
 function ac_kay() { if (!ac) return; const k = Math.min(1, (performance.now() - ac.t0) / 450), e = k * k * (3 - 2 * k); mentese((ac.a ? e : 1 - e) * Math.PI); if (k === 1) ac = null; }
-let METIN = [], ADIM = [], adim = 0, cene = "iki", gor = "iki", okl = false, elle = false, R = 50; const P = [], orta = new THREE.Vector3(), kutu = new THREE.Box3();   // gor: gorunen cene; okl: okluzal bakis secili
+let METIN = [], ADIM = [], adim = 0, cene = "iki", gor = "iki", okl = false, elle = false, R = 50; let P = []; const orta = new THREE.Vector3(), kutu = new THREE.Box3();   // gor: gorunen cene; okl: okluzal bakis secili
 const ceneOf = () => CN;
 
 function gorunur(g) { gor = g; P.forEach(p => { p.o.visible = p.ilk <= adim && adim <= p.son && (gor === "iki" || p.cene === gor) && !!p.k === kesik; }); cerceve(); }
@@ -281,9 +281,8 @@ new ResizeObserver(boyut).observe(canvas);
   $("olcek").style.width = mm * ppm + "px"; if ($("olcekmm").textContent !== t) $("olcekmm").textContent = t;
 })();
 YON.forEach((y, i) => { const b = document.createElement("button"); b.type = "button"; b.title = y[0]; b.setAttribute("aria-label", y[0]); if (y[0] === "Oklüzal") b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M5.5 20v-8.5a6.5 6.5 0 0 1 13 0V20"/></svg>'; else b.textContent = y[0]; b.onclick = () => bak(i); $("yonler").append(b); });
-SERILER.forEach(([s, ad]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = ad; b.setAttribute("aria-pressed", s === SERI); b.onclick = () => { if (s !== SERI) location.href = "?seri=" + s; }; $("cene").append(b); });
-$("tag").textContent = SERIAD + " protez";
-$("kesit").onclick = async () => { const d = $("kesit"); d.disabled = true; await (KESYUK ||= Promise.all(PARCA.map(p => ekle(p.kesit, p, true)))); d.disabled = false; kesik = !kesik; d.setAttribute("aria-pressed", kesik); elle = false; odak(); };
+SERILER.forEach(([s, ad]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = ad; b.dataset.s = s; b.onclick = () => { if (s !== SERI) seriSec(s).catch(hata); }; $("cene").append(b); });
+$("kesit").onclick = async () => { const d = $("kesit"); d.disabled = true; await AKTIF.kesit(); d.disabled = false; kesik = !kesik; d.setAttribute("aria-pressed", kesik); elle = false; odak(); };
 { // tam ekran: once tarayicinin kendi tam ekrani; yoksa ya da reddedilirse (iPhone) sayfayi kaplayan sinif
   const A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   const K = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
@@ -356,19 +355,35 @@ $("yardim").onclick = tur;
 const j = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const glb = u => new Promise((ok, hata) => new THREE.GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(u, g => ok(g.scene), undefined, () => hata(new Error(u))));
 const AD = { model: "alçı model", mum: "mum", dis: "diş", alci: "mufla alçısı", mufla: "mufla", akril: "akrilik", akril_son: "bitmiş akrilik", akril_cila: "cilalı akrilik" };
-Promise.all([j(VERI + "asama.json"), j(VERI + "metin.json").catch(() => [])]).then(async ([A, mt]) => {
-  ADIM = A.adimlar; METIN = mt;
-  const C = {}, al = d => C[d] ||= glb(VERI + d);   // ponytail: ayni dosya birden cok adim araliginda: bir kez indirilir, kopyasi (ayni geometri) eklenir
+const S = {}, GR = {};   // ponytail: acilan seri (veri, parcalar, kesit) bellekte kalir; geri donunce yeniden indirilmez
+const seriYukle = s => S[s] ||= Promise.all([j(`data/${s}/asama.json`), j(`data/${s}/metin.json`).catch(() => [])]).then(async ([A, mt]) => {
+  const cn = SERILER.find(x => x[0] === s)[2], d = { ADIM: A.adimlar, METIN: mt, PARCA: A.parcalar, renk: A.renk, P: [] }, g = GR[s] = new THREE.Group(); G[cn].add(g);
+  const C = {}, al = f => C[f] ||= glb(`data/${s}/` + f);   // ponytail: ayni dosya birden cok adim araliginda: bir kez indirilir, kopyasi (ayni geometri) eklenir
   const M = Object.fromEntries(Object.entries(A.renk).map(([t, c]) => [t, new THREE.MeshStandardMaterial({ color: c, roughness: t === "akril_cila" ? 0.46 : 0.65, metalness: t === "mufla" ? 0.3 : 0, side: THREE.DoubleSide })]));
-  ekle = (dosya, p, k) => al(dosya).then(o => {
+  const ekle = (dosya, p, k) => al(dosya).then(o => {
     if (o.parent) o = o.clone();
     o.traverse(x => { if (x.isMesh) { if (!x.geometry.attributes.normal) x.geometry.computeVertexNormals(); x.material = M[p.tur]; } });
-    o.visible = false; G[CN].add(o); P.push({ ...p, o, cene: CN, k });
+    o.visible = false; g.add(o); d.P.push({ ...p, o, cene: cn, k });
   });
-  PARCA = A.parcalar; await Promise.all(PARCA.map(p => ekle(p.dosya, p, false)));
-  $("renkler").innerHTML = Object.entries(A.renk).map(([t, c]) => `<span><i style="background:${c}"></i>${AD[t] || t}</span>`).join("");
+  d.kesit = () => d.KES ||= Promise.all(d.PARCA.map(p => ekle(p.kesit, p, true)));   // kesit ilk acilista indirilir
+  await Promise.all(d.PARCA.map(p => ekle(p.dosya, p, false)));
+  return d;
+}).catch(e => { delete S[s]; throw e; });   // yuklenemeyen seri bir dahaki secimde yeniden denenir
+const hata = e => { $("adimlar").innerHTML = `<li class="yukleniyor">Veri yüklenemedi (${e.message}).</li>`; };
+async function seriSec(s) {
+  [SERI, SERIAD, CN] = SERILER.find(x => x[0] === s);
+  [...$("cene").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
+  $("tag").textContent = SERIAD + " protez"; history.replaceState(null, "", `?seri=${s}${location.hash}`);
+  const d = await seriYukle(s); if (kesik) await d.kesit(); if (s !== SERI) return;   // yuklenirken baska seri secildiyse birak
+  for (const k in GR) GR[k].visible = k === s;
+  AKTIF = d; P = d.P; ADIM = d.ADIM; METIN = d.METIN;
+  $("renkler").innerHTML = Object.entries(d.renk).map(([t, c]) => `<span><i style="background:${c}"></i>${AD[t] || t}</span>`).join("");
   $("adimlar").innerHTML = ""; ADIM.forEach((ad, k) => { const li = document.createElement("li"), bt = document.createElement("button"); bt.type = "button"; bt.textContent = ad; bt.onclick = () => goster(k); li.append(bt); $("adimlar").append(li); });
-  adim = Math.max(0, (+location.hash.slice(1) || 1) - 1); ceneSec(CN); bak(0);   // yukleme bitince On bakisi: kamera yeni boyuta gore yeniden yerlesir
+  ceneSec(CN);
+}
+adim = Math.max(0, (+location.hash.slice(1) || 1) - 1);
+seriSec(SERI).then(() => {
+  bak(0);   // yukleme bitince On bakisi: kamera yeni boyuta gore yeniden yerlesir
   try { if (!localStorage.getItem("mufla-tur-v1")) setTimeout(tur, 800); } catch (e) {}
-}).catch(e => { $("adimlar").innerHTML = `<li class="yukleniyor">Veri yüklenemedi (${e.message}).</li>`; });
+}).catch(hata);
 </script>
