@@ -46,6 +46,7 @@ h1 { font-size: 28px; }
 .sahne { --wax: var(--kimlik); --wax-ink: var(--murekkep); --wax-soft: color-mix(in srgb, var(--kimlik) 32%, var(--panel));
   position: relative; min-height: 560px; height: calc(100vh - 52px - 32px); overflow: hidden; }
 .sahne canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#yonler button:disabled:not([aria-pressed="true"]) { opacity: 0.4; cursor: default; }   /* kesitte yon dugmeleri kapali */
 /* tabla ustu dugmeler: dis anatomisi goruntuleyicisiyle ayni dil (ustte yonler + tam ekran, altta adim gecisi) */
 .bar { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; z-index: 2; }
 .bar > * { pointer-events: auto; }
@@ -122,11 +123,10 @@ body.lock { overflow: hidden; }
 .yukleniyor { font: 500 var(--k2) var(--f-mono); color: var(--soluk); }
 </style>
 <header class="serit"><a class="ev" href="/" aria-label="Ana sayfa">eb</a><a class="site" href="./">muflalama</a>
-  <nav></nav><button class="tema-dugme" onclick="tema()">tema</button></header>
+  <nav></nav><button type="button" class="yardim-dugme" id="yardim" title="Nasıl kullanılır?" aria-label="Nasıl kullanılır?">?</button><button class="tema-dugme" onclick="tema()">tema</button></header>
 <div class="app">
   <div class="yan">
     <div class="panel" id="seriler"><p class="grup">Protez</p><div class="yontem cene" id="cene"></div></div>
-    <button type="button" class="dugme kucuk ikincil" id="yardim" style="justify-self:start">Nasıl kullanılır?</button>
     <div class="panel aciklama" id="aciklama" hidden></div>
     <ol class="adimlar" id="adimlar"><li class="yukleniyor">Modeller yükleniyor.</li></ol>
     <p class="renkler" id="renkler"></p>
@@ -177,7 +177,7 @@ function ikiEksen(cam, ctl, dom, U, E1) {
   addEventListener("pointermove", e => {
     const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY;
     if (!aktif) return; const k = 2 * Math.PI / dom.clientHeight, r = cam.position.distanceTo(ctl.target);
-    if (kaydirMod || e.shiftKey) {   // kaydirma: kamera ve hedef ekran duzleminde birlikte tasinir (1 piksel = hedef uzakligindaki karsiligi)
+    if (kaydirMod || e.shiftKey || kesik) {   // kesitte dondurme yok, surukleme hep kaydirir. kaydirma: kamera ve hedef ekran duzleminde birlikte tasinir (1 piksel = hedef uzakligindaki karsiligi)
       const m = 2 * r * Math.tan(cam.fov * Math.PI / 360) / dom.clientHeight;
       h.setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(-dx * m).addScaledVector(up.setFromMatrixColumn(cam.matrixWorld, 1), dy * m);
       cam.position.add(h); ctl.target.add(h); return;
@@ -282,7 +282,7 @@ new ResizeObserver(boyut).observe(canvas);
 })();
 YON.forEach((y, i) => { const b = document.createElement("button"); b.type = "button"; b.title = y[0]; b.setAttribute("aria-label", y[0]); if (y[0] === "Oklüzal") b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M5.5 20v-8.5a6.5 6.5 0 0 1 13 0V20"/></svg>'; else b.textContent = y[0]; b.onclick = () => bak(i); $("yonler").append(b); });
 SERILER.forEach(([s, ad]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = ad; b.dataset.s = s; b.onclick = () => { if (s !== SERI) seriSec(s).catch(hata); }; $("cene").append(b); });
-$("kesit").onclick = async () => { const d = $("kesit"); d.disabled = true; await AKTIF.kesit(); d.disabled = false; kesik = !kesik; d.setAttribute("aria-pressed", kesik); elle = false; odak(); };
+$("kesit").onclick = async () => { const d = $("kesit"); d.disabled = true; await AKTIF.kesit(); d.disabled = false; kesik = !kesik; d.setAttribute("aria-pressed", kesik); [...$("yonler").children].forEach(b => { b.disabled = kesik; }); elle = false; okl = false; odak(); };   // kesit dogrudan soldan gosterilir; yon dugmeleri kapanir
 { // tam ekran: once tarayicinin kendi tam ekrani; yoksa ya da reddedilirse (iPhone) sayfayi kaplayan sinif
   const A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   const K = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
@@ -309,7 +309,7 @@ const TUR = [
   ["#yonler", "Bakış yönü", "Dokununca kamera o yöne döner. Sağ ve sol, hastanın sağı ve soludur. Ark simgesi oklüzal bakıştır."],
   ["canvas#view", "Döndürme ve yakınlaştırma", "Sürükleyince model döner. Telefonda iki parmak yakınlaştırır ve kaydırır; bilgisayarda tekerlek yakınlaştırır, sağ tık kaydırır."],
   [".pager", "Adımlar arasında geçiş", "Oklar bir önceki ya da sonraki adımı açar. Klavyede sol ve sağ ok tuşları da çalışır."],
-  ["#kesit", "Kesit", "Muflayı orta hattan kesilmiş gösterir; içteki alçı, mum ve akrilik görünür. Yeniden dokununca bütün görünüme döner."],
+  ["#kesit", "Kesit", "Muflayı orta hattan kesilmiş, soldan gösterir; içteki alçı, mum ve akrilik görünür. Kesitte model dönmez, sürükleme kaydırır. Yeniden dokununca bütün görünüme döner."],
   ["#kaydir", "Kaydırma", "Açıkken sürükleme modeli döndürmez, kaydırır. Yeniden dokununca döndürmeye döner."],
   ["#tam", "Tam ekran", "Modeli tam ekranda açar."],
   [".scale", "Ölçek", "Çubuğun boyu yazan ölçü kadardır; yakınlaştırdıkça değişir."],
