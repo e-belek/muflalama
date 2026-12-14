@@ -1,0 +1,250 @@
+{
+ "adimlar": [
+  "Mum protez modelde",
+  "Mufla denemesi",
+  "Alt yarı alçısı",
+  "Üst yarı alçısı",
+  "Kapak alçısı ve kapak",
+  "Mum atma",
+  "Akrilik yerleştirme",
+  "Deneme presi",
+  "Son pres ve polimerizasyon",
+  "Mufladan çıkarma",
+  "Alçıdan temizleme",
+  "Tesviye",
+  "Cilalama"
+ ],
+ "parcalar": [
+  {
+   "dosya": "model.glb",
+   "kesit": "model_kesit.glb",
+   "tur": "model",
+   "ilk": 0,
+   "son": 10
+  },
+  {
+   "dosya": "mum.glb",
+   "kesit": "mum_kesit.glb",
+   "tur": "mum",
+   "ilk": 0,
+   "son": 4
+  },
+  {
+   "dosya": "disler.glb",
+   "kesit": "disler_kesit.glb",
+   "tur": "dis",
+   "ilk": 0,
+   "son": 4
+  },
+  {
+   "dosya": "disler_acik.glb",
+   "kesit": "disler_acik_kesit.glb",
+   "tur": "dis",
+   "ilk": 5,
+   "son": 7
+  },
+  {
+   "dosya": "disler.glb",
+   "kesit": "disler_kesit.glb",
+   "tur": "dis",
+   "ilk": 8,
+   "son": 10
+  },
+  {
+   "dosya": "alt_mufla.glb",
+   "kesit": "alt_mufla_kesit.glb",
+   "tur": "mufla",
+   "ilk": 1,
+   "son": 8
+  },
+  {
+   "dosya": "alt_mufla_cik.glb",
+   "kesit": "alt_mufla_cik_kesit.glb",
+   "tur": "mufla",
+   "ilk": 9,
+   "son": 9
+  },
+  {
+   "dosya": "itici.glb",
+   "kesit": "itici_kesit.glb",
+   "tur": "mufla",
+   "ilk": 1,
+   "son": 9
+  },
+  {
+   "dosya": "ust_halka.glb",
+   "kesit": "ust_halka_kesit.glb",
+   "tur": "mufla",
+   "ilk": 1,
+   "son": 1
+  },
+  {
+   "dosya": "ust_halka.glb",
+   "kesit": "ust_halka_kesit.glb",
+   "tur": "mufla",
+   "ilk": 3,
+   "son": 4
+  },
+  {
+   "dosya": "ust_halka_acik.glb",
+   "kesit": "ust_halka_acik_kesit.glb",
+   "tur": "mufla",
+   "ilk": 5,
+   "son": 7
+  },
+  {
+   "dosya": "ust_halka.glb",
+   "kesit": "ust_halka_kesit.glb",
+   "tur": "mufla",
+   "ilk": 8,
+   "son": 8
+  },
+  {
+   "dosya": "ust_halka_cik.glb",
+   "kesit": "ust_halka_cik_kesit.glb",
+   "tur": "mufla",
+   "ilk": 9,
+   "son": 9
+  },
+  {
+   "dosya": "alt_alci.glb",
+   "kesit": "alt_alci_kesit.glb",
+   "tur": "alci",
+   "ilk": 2,
+   "son": 9
+  },
+  {
+   "dosya": "ust_alci.glb",
+   "kesit": "ust_alci_kesit.glb",
+   "tur": "alci",
+   "ilk": 3,
+   "son": 4
+  },
+  {
+   "dosya": "ust_alci_acik.glb",
+   "kesit": "ust_alci_acik_kesit.glb",
+   "tur": "alci",
+   "ilk": 5,
+   "son": 7
+  },
+  {
+   "dosya": "ust_alci.glb",
+   "kesit": "ust_alci_kesit.glb",
+   "tur": "alci",
+   "ilk": 8,
+   "son": 9
+  },
+  {
+   "dosya": "kapak_alci.glb",
+   "kesit": "kapak_alci_kesit.glb",
+   "tur": "alci",
+   "ilk": 4,
+   "son": 4
+  },
+  {
+   "dosya": "kapak_alci_acik.glb",
+   "kesit": "kapak_alci_acik_kesit.glb",
+   "tur": "alci",
+   "ilk": 5,
+   "son": 7
+  },
+  {
+   "dosya": "kapak_alci.glb",
+   "kesit": "kapak_alci_kesit.glb",
+   "tur": "alci",
+   "ilk": 8,
+   "son": 9
+  },
+  {
+   "dosya": "kapak.glb",
+   "kesit": "kapak_kesit.glb",
+   "tur": "mufla",
+   "ilk": 4,
+   "son": 4
+  },
+  {
+   "dosya": "kapak_acik.glb",
+   "kesit": "kapak_acik_kesit.glb",
+   "tur": "mufla",
+   "ilk": 5,
+   "son": 7
+  },
+  {
+   "dosya": "kapak.glb",
+   "kesit": "kapak_kesit.glb",
+   "tur": "mufla",
+   "ilk": 8,
+   "son": 8
+  },
+  {
+   "dosya": "akril_fazla_acik.glb",
+   "kesit": "akril_fazla_acik_kesit.glb",
+   "tur": "akril",
+   "ilk": 6,
+   "son": 6
+  },
+  {
+   "dosya": "akril_tasma_acik.glb",
+   "kesit": "akril_tasma_acik_kesit.glb",
+   "tur": "akril",
+   "ilk": 7,
+   "son": 7
+  },
+  {
+   "dosya": "akril.glb",
+   "kesit": "akril_kesit.glb",
+   "tur": "akril",
+   "ilk": 8,
+   "son": 9
+  },
+  {
+   "dosya": "akril_capakli.glb",
+   "kesit": "akril_capakli_kesit.glb",
+   "tur": "akril",
+   "ilk": 10,
+   "son": 10
+  },
+  {
+   "dosya": "akril_tesviye.glb",
+   "kesit": "akril_tesviye_kesit.glb",
+   "tur": "akril_son",
+   "ilk": 11,
+   "son": 11
+  },
+  {
+   "dosya": "disler.glb",
+   "kesit": "disler_kesit.glb",
+   "tur": "dis",
+   "ilk": 11,
+   "son": 11
+  },
+  {
+   "dosya": "akril_tesviye.glb",
+   "kesit": "akril_tesviye_kesit.glb",
+   "tur": "akril_cila",
+   "ilk": 12,
+   "son": 12
+  },
+  {
+   "dosya": "disler.glb",
+   "kesit": "disler_kesit.glb",
+   "tur": "dis",
+   "ilk": 12,
+   "son": 12
+  }
+ ],
+ "kesit": {
+  "duzlem": "x",
+  "deger": 0
+ },
+ "renk": {
+  "model": "#e6cf7a",
+  "mum": "#d85c6a",
+  "dis": "#f6eedd",
+  "alci": "#dcdcd6",
+  "mufla": "#c9a54a",
+  "akril": "#e58fa3",
+  "akril_son": "#e2587a",
+  "akril_cila": "#e2587a"
+ }
+}

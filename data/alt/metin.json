@@ -1,0 +1,67 @@
+[
+ {
+  "ne": "Dizimi ve mum modelajı bitmiş alt total protez, modelin üstündedir. Muflalama, mum kaideyi akriliğe çevirmek için yapılır.",
+  "nasil": "Model artikülatörden çıkarılır. Model tabanındaki mum ve alçı artıkları temizlenir.",
+  "kontrol": "Dişler mumda sağlam durur. Mum kenarları modele kapanmıştır."
+ },
+ {
+  "ne": "Model muflanın alt parçasında denenir.",
+  "nasil": "Model tabanı ile mufla duvarı arasında en az 6 mm kalır. Üst halka takılır. Dişlerle halkanın üst kenarı arasında da en az 6 mm kalır. Model tabanına alçı-alçı ayırıcı ya da sıvı yeşil sabun sürülür.",
+  "kontrol": "Mufla parçalarının numaraları aynıdır. Kılavuz pimler yerindedir. Mufla temizdir ve muflaya ince vazelin sürülmüştür."
+ },
+ {
+  "ne": "Model muflanın alt parçasına alçıyla gömülür.",
+  "nasil": "Mufla tabanı alt parçaya takılır. Alt parça taze alçıyla yaklaşık dörtte üç doldurulur. Model, tabanı mufla dibine 3 mm kalana kadar alçıya bastırılır. Oklüzal düzlem mufla tabanına olabildiğince paralel tutulur. Dil boşluğuna alçı akıtılmaz. Retromolar bölgede modelin topukları alçıyla desteklenir. Alçı, model kenarından mufla kenarına kadar düzlenir.",
+  "kontrol": "Alçıda andırkat yoktur. Model kenarı ve mufla kenarı alçıdan temizdir."
+ },
+ {
+  "ne": "Üst halka takılır ve ikinci alçı dökülür.",
+  "nasil": "Alt yarının alçı yüzeyine alçı-alçı ayırıcı sürülür. Mum proteze yüzey gerilimini azaltan sıvı sürülür. Üst halka takılır. Alçı, dişlerin kesici kenarlarını ve tüberkül uçlarını ancak örtecek kadar dökülür. Alçı yumuşakken kesici kenarlar ve tüberkül uçları parmakla iki üç kez silinerek açılır. Dil boşluğundaki alçıya andırkat bırakmadan bir oluk açılır; bu, mufladan çıkarmayı kolaylaştırır.",
+  "kontrol": "Halkalar metal metale oturur. Alçı mumun her ayrıntısına kabarcıksız akmıştır. Diş uçları açıktadır."
+ },
+ {
+  "ne": "Üçüncü alçı dökülür ve kapak kapatılır.",
+  "nasil": "İkinci alçı sertleşince yüzeyine ayırıcı sürülür. Dişleri boyamayan bir ayırıcı seçilir. Halka alçıyla doldurulur ve kapak bastırılır. Alçı sertleşince taşan alçı temizlenir.",
+  "kontrol": "Kapak bütün çevrede metal metale oturur."
+ },
+ {
+  "ne": "Mum eritilip kalıptan uzaklaştırılır. Dişler üst yarının alçısında kalır.",
+  "nasil": "Alçının en az 1 saat sertleşmesi beklenir. Mufla kaynar suda yaklaşık 5 dakika tutulur. Mufla, iki yandan alçı bıçağıyla aynı anda kaldırılarak açılır. Yumuşamış mum ve baz plak tek parça alınır. Kalan mum önce deterjanlı, sonra temiz kaynar suyla yıkanır. Gevşeyen dişler yerine oturtulur. Alçı yüzeylerine alçı-akrilik ayırıcı sürülür.",
+  "kontrol": "Kalıpta mum artığı yoktur. Dişler alçıda sağlamdır. Ayırıcı bütün alçı yüzeyini kaplar. Mufla suda kısa kalırsa dişler mumla birlikte çıkar; uzun kalırsa mum eriyip alçıya işler."
+ },
+ {
+  "ne": "Akrilik hamuru kalıba yerleştirilir.",
+  "nasil": "Üreticinin oranı yoksa 1 hacim likide 3 hacim toz kullanılır. Likit cam kaba konur, toz likide serpilir. Karışım çırpılmadan karıştırılır ve kabın kapağı kapatılır. Hamur yapışmaz hâle gelince eldivenle alınır. Hamur rulo yapılır, iki plastik yaprak arasında yaklaşık 3 mm kalınlıkta açılır. Parçalara kesilip kalıba konur.",
+  "kontrol": "Hamur yapışmaz ve kabın duvarından ayrılır. Kalıbın her yeri dolmuştur ve fazla akrilik vardır."
+ },
+ {
+  "ne": "Mufla preslenir ve taşan akrilik kesilir.",
+  "nasil": "İki yarı arasına plastik yaprak konur. Mufla kapatılır ve preste yavaşça sıkılır (her 10 saniyede çeyrek tur). Mufla açılır, yaprak alınır, kalıp kenarından taşan akrilik kesilir. Kalıp sıkıca dolana kadar işlem yinelenir. Çoğu akrilikte en az üç deneme presi yapılır.",
+  "kontrol": "Akrilik yüzeyinde kalıbın ayrıntıları net görünür. Dişler yerinden oynamamıştır."
+ },
+ {
+  "ne": "Mufla son kez kapatılır ve sıcak suda polimerize edilir.",
+  "nasil": "Mufla plastik yaprak olmadan kapatılır, metal metale gelene kadar preslenir ve kelepçeye alınır. Mufla oda sıcaklığındaki suya konur. Su yavaşça 71 °C'ye ısıtılır ve 1,5 saat bu sıcaklıkta tutulur. Sonra su 100 °C'ye çıkarılır ve 30 dakika kaynatılır. Mufla 30 dakika tezgâhta, sonra 20 dakika akan suda soğutulur.",
+  "kontrol": "Mufla yarıları metal metale oturmuştur. Su yavaş ısıtılır; hızlı ısıtmada monomer kaynar ve akrilikte gözenek oluşur."
+ },
+ {
+  "ne": "Alçı blok mufladan çıkarılır.",
+  "nasil": "Mufla soğuduktan sonra kapak alçı bıçağıyla kaldırılır. Mufla yarıları ayrılır. Mufla tabanından bastırılarak alçı blok mufladan çıkarılır.",
+  "kontrol": "Mufla tamamen soğumuştur. Alçı blok kırılmadan çıkmıştır."
+ },
+ {
+  "ne": "Protez alçıdan ayrılır. Protez modelin üstünde kalır.",
+  "nasil": "Kapak alçısı kaldırılır, diş uçları açığa çıkar. İki yanda kanin hizasında ve arka uçlarda alçı, alçı testeresiyle yukarıdan aşağı kesilir. Testere proteze değdirilmez. Kesilen parçalar alçı bıçağıyla dış yüzden kaldırılır. Dil boşluğundaki alçıdan önce dişlerin lingualindeki alçı alınır. Dil boşluğundaki alçı, protez modelden kalkmadan çıkarılır. Model tabanındaki ince alçı ve diş çevresindeki artıklar temizlenir.",
+  "kontrol": "Protez modelin üstünde oynamaz. Protezin kenarlarında ince akrilik çapağı vardır; bu çapak tesviyede alınır. Protez modeldeyken kum püskürtülmez. Sonraki işlem remontaj ve oklüzal düzeltmedir."
+ },
+ {
+  "ne": "Protez modelden çıkarılır. Kenarları ve yüzeyleri istenen şekle ve kalınlığa getirilir.",
+  "nasil": "Protez modelden kaldırılarak çıkarılmaz; andırkatlar yüzünden kırılabilir ya da şekli bozulabilir. Model alçı testeresiyle kesilir, parçalar bıçakla ayrılır. Testere akan su altında kısa kısa kullanılır ve kesiğin derinliği sık kontrol edilir. Kalan alçı, su altında sert fırça ve alçı bıçağıyla temizlenir. Son izler için protez alçı çözücü solüsyonda bekletilir. Kenarlardaki çapak ve keskin akrilik, akrilik için yapılmış karbür frez ve taşlarla alınır. Alınacak yer önce kırmızı mum kalemiyle çizilir. Akrilik kabarcıkları bütün yüzeylerden alınır. Diş boyunlarındaki çapak protez keskileriyle alınır. Serbest diş eti kenarındaki akrilik yaklaşık 1 mm kalınlıkta ve her yönde yuvarlak bırakılır. Kök kabartıları frez, taş ya da lastikle düzeltilir. Pomza ve cila için çok az fazlalık bırakılır.",
+  "kontrol": "Kenarlarda çapak ve keskin köşe yoktur. Kenarların yüksekliği ve genişliği değişmemiştir. İç yüz parmakla yoklanmıştır; akrilik pürüzü varsa hekime danışılır. İç yüze aşındırıcı uygulanmamıştır."
+ },
+ {
+  "ne": "Protez tabanındaki çizikler giderilir ve yüzey parlatılır.",
+  "nasil": "Akrilik dişlerin dış ve iç yüzleri yapışkan bantla örtülür. Sert siyah fırçayla ıslak pomza uygulanır. Önce diş araları ve diş eti kenarları, sonra dış yüzler ve lingual kanatlar çalışılır. Fırça hep hareket ettirilir. Protez sıkıca tutulur ve çarka fazla bastırılmaz; yoksa akrilik ısınır ve yanar. Her aşındırıcı için ayrı fırça ve çark kullanılır. Protez yıkanarak pomza giderilir; çizik varsa lastikle giderilir ve o bölge yeniden pomzalanır. Bant çıkarılır, dişler ve bütün protez yumuşak beyaz fırçayla hafifçe pomzalanır. Son parlatma, akrilik cila macunu sürülmüş yumuşak, kuru bez çarkla yapılır. Cila artıkları sabun ve suyla fırçalanır; protez ultrasonik temizleyicide 10 dakika temizlenir.",
+  "kontrol": "Çizik kalmamıştır. Yüzey parlaktır ama ayna gibi değildir. Kök kabartılarının ve lingual kanatların şekli korunmuştur. İç yüz cilalanmamıştır. Protez kurutulmaz, nemli torbada saklanır."
+ }
+]
